@@ -103,7 +103,7 @@ function tick(now) {
 function showTheBurner(seconds) {
   const at = voyage.pilot.lit ? voyage.pilot : voyage.ship, t = 1 - Math.exp(-seconds * 3);
   camera.zoom += (0.95 * Math.min(innerWidth / 1280, innerHeight / 800) - camera.zoom) * t;
-  camera.x += (at.x + (innerWidth * 0.33) / camera.zoom - camera.x) * t; camera.y += (at.y - camera.y) * t;
+  camera.x += (at.x + (innerWidth * 0.31) / camera.zoom - camera.x) * t; camera.y += (at.y - camera.y) * t;
 }
 
 function driftPastTitle(seconds) {

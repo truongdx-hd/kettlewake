@@ -117,7 +117,9 @@ export function paintComet(g, c, time) {
 /** The oldest burner in the sky: one small blue flame, or a full crown once it is woken. */
 export function paintPilotLight(g, p, time) {
   g.save(); g.translate(p.x, p.y);
-  glow(g, 0, 0, p.lit ? 760 : 330, p.lit ? '255,196,110' : '90,190,255', p.lit ? 0.9 : 0.6);
+  g.globalCompositeOperation = 'lighter';
+  glow(g, 0, 0, p.lit ? 760 : 330, p.lit ? '255,196,110' : '90,190,255', p.lit ? 0.7 : 0.5);
+  g.globalCompositeOperation = 'source-over';
   const flames = 16;
   for (let i = 0; i < flames; i++) {
     if (!p.lit && i !== 12) continue;

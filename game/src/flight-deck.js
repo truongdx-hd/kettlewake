@@ -1,6 +1,7 @@
 // The instruments: the day, the Waking Tune so far, water in the kettle, warmth in the boiler and what to do next.
 import { dayNumber, chillAt } from './voyage.js';
 import { nearestSun } from './worlds.js';
+import { whistle } from './whistle.js';
 import { berthInReach, speedOf, LANDING_SPEED } from './flight.js';
 
 const deck = document.getElementById('flight-deck');
@@ -42,7 +43,19 @@ export function readInstruments(v, time, landed) {
 
 function adviceFor(v) {
   const berth = berthInReach(v);
+  const answer = whoAnswered(v);
+  if (answer && !(berth && speedOf(v.ship) < LANDING_SPEED)) return [answer, true];
   if (berth) return speedOf(v.ship) < LANDING_SPEED ? [`<kbd>E</kbd> Land on ${berth.name ?? 'the Pilot Light'}`, true] : ['Too fast to land. Hold <kbd>S</kbd> to brake', true];
   if (v.water < 1) return ['Out of water. <kbd>T</kbd> whistle for a tug, 6 days', true];
   return ['<kbd>W</kbd> steam <kbd>A</kbd> <kbd>D</kbd> turn <kbd>S</kbd> brake <kbd>Space</kbd> whistle <kbd>Tab</kbd> almanac', false];
+}
+
+/** What the last whistle learned, said in one line while the answers are still in the air. */
+function whoAnswered(v) {
+  const heard = whistle.answers;
+  if (!heard.length) return '';
+  if (heard.some((a) => a.body === v.pilot)) return 'A low blue hum. The Pilot Light answered';
+  const singer = heard.find((a) => a.sings), fresh = heard.filter((a) => a.fresh).length;
+  if (singer) return `♪ ${singer.body.name} is singing. A verse is hidden there`;
+  return fresh ? `${fresh} new world${fresh > 1 ? 's' : ''} on the chart` : `${heard.length} world${heard.length > 1 ? 's' : ''} answered, all charted already`;
 }

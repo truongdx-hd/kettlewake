@@ -94,7 +94,7 @@ export function walkMate(seconds) {
   if (errand.back) { mate.carrying = false; return; }
   const day = dayNumber(v), find = visitSite(v, errand.find.id);
   mate.carrying = true; stay.reading = true;
-  soundFind(); showFind(find, day, keepFind); writeCard();
+  soundFind(); showFind(v, find, day, keepFind); writeCard();
 }
 
 /** The surface is composed for 1280 by 800 and scaled to cover any window. */

@@ -34,11 +34,15 @@ export const renown = (v) => v.found.reduce((sum, id) => sum + findById(id).reno
 export const whistleRange = (v) => (has(v, 'whistle') ? 1700 : 950);
 export const thrustPower = (v) => (has(v, 'spout') ? 215 : 160);
 
+export const CRUISE_PER_DAY = 1000;
+/** Days of easy drifting from the ship to a world, for planning a route. */
+export const daysAway = (v, body) => Math.max(1, Math.round(Math.hypot(body.x - v.ship.x, body.y - v.ship.y) / CRUISE_PER_DAY));
+
 /** How hard the Cold bites here: below zero means a sun is warming the boiler. */
 export function chillAt(v, x, y) {
   const edge = Math.min(...SUNS.map((s) => Math.hypot(s.x - x, s.y - y) - s.heat));
   if (edge < 0) return -14;
-  return (1.8 + Math.min(edge / 700, 1) * 2.4) * (has(v, 'cosy') ? 0.5 : 1) * (has(v, 'coal') ? 0.75 : 1);
+  return (3 + Math.min(edge / 700, 1) * 4.5) * (has(v, 'cosy') ? 0.5 : 1) * (has(v, 'coal') ? 0.75 : 1);
 }
 
 export function feelTheCold(v, seconds) {

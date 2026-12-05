@@ -1,6 +1,6 @@
 // The view out of the window: camera, sky, worlds, the dotted course ahead and the name plates.
 import { SUNS, WORLDS } from './worlds.js';
-import { has, sitesLeft, chillAt } from './voyage.js';
+import { has, daysAway, sitesLeft, chillAt } from './voyage.js';
 import { courseAhead, ringOf, speedOf, LANDING_SPEED } from './flight.js';
 import { paintSky, paintFrost } from './paint-sky.js';
 import { paintSun, paintWorld, paintUncharted, paintComet, paintPilotLight } from './paint-worlds.js';

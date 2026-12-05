@@ -3,7 +3,7 @@ import { SUNS, WORLDS } from './worlds.js';
 import { thrustPower } from './voyage.js';
 
 export const LANDING_SPEED = 135;
-const THIRST = 4.6;
+const THIRST = 6;
 const TOP_SPEED = 430;
 const BODIES = [...SUNS, ...WORLDS];
 
