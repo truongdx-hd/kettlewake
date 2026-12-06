@@ -29,10 +29,11 @@ export function paintChart(g, v, w, h, time) {
   paintTheCold(g, w, h, k, at);
   label(g, 'THE COLD', ...at({ x: 1000, y: 2750 }), 25, 'rgba(190,225,240,0.7)'); label(g, 'THE COLD', ...at({ x: -2250, y: -2650 }), 25, 'rgba(190,225,240,0.7)');
   paintSearchRing(g, v, k, at, time);
-  for (const s of SUNS) { const [x, y] = at(s); paintRays(g, x, y, s.r * k * 1.9, s.edge); disc(g, x, y, s.r * k * 1.6, s.mid); disc(g, x, y, s.r * k * 1.35, s.core); label(g, s.name, x, s.id === 'aunt' ? y + s.r * k * 2.6 + 26 : y - s.r * k * 2.6 - 14, 21, '#ffe08a'); }
+  for (const s of SUNS) { const [x, y] = at(s); paintRays(g, x, y, s.r * k * 1.9, s.edge); disc(g, x, y, s.r * k * 1.6, s.mid); disc(g, x, y, s.r * k * 1.35, s.core); }
   for (const world of WORLDS) paintChartedWorld(g, v, world, at(world));
   paintTrackAndShip(g, v, at, k);
   for (const world of WORLDS) if (v.charted.includes(world.id)) nameWorld(g, v, world, at(world));
+  for (const s of SUNS) { const [x, y] = at(s); label(g, s.name, x, s.id === 'aunt' ? y + s.r * k * 2.6 + 26 : y - s.r * k * 2.6 - 14, 21, '#ffe08a'); }
 }
 
 /** Everything outside a sun's warmth is washed blue and snowed on. */
@@ -77,9 +78,11 @@ function nameWorld(g, v, world, [x, y]) {
 }
 
 function paintTrackAndShip(g, v, at, k) {
-  g.strokeStyle = '#ff8f6b'; g.lineWidth = 3.5; g.lineCap = 'round'; g.setLineDash([2, 8]); g.beginPath();
-  for (const p of v.track ?? []) g.lineTo(...at({ x: p[0], y: p[1] }));
-  g.lineTo(...at(v.ship)); g.stroke(); g.setLineDash([]);
+  // The way already steamed: a bold dashed wake over a dark edge, so the route reads even when the page is small.
+  const wake = () => { g.beginPath(); for (const p of v.track ?? []) g.lineTo(...at({ x: p[0], y: p[1] })); g.lineTo(...at(v.ship)); };
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  wake(); g.strokeStyle = 'rgba(34,20,58,0.75)'; g.lineWidth = 11; g.setLineDash([]); g.stroke();
+  wake(); g.strokeStyle = '#ffb27a'; g.lineWidth = 6; g.setLineDash([16, 10]); g.stroke(); g.setLineDash([]);
   const [x, y] = at(v.ship);
   ring(g, x, y, whistleRange(v) * k, 'rgba(255,241,214,0.4)', 2);
   g.save(); g.translate(x, y - 6); g.scale(0.62, 0.62); paintKettle(g, { cosy: has(v, 'cosy'), spouts: has(v, 'spout') ? 2 : 1 }); g.restore();
